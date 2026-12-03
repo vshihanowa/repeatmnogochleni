@@ -1,0 +1,860 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алгебра | Интерактивная разминка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f6f5fb;
+  --white: #ffffff;
+  --ink: #24243b;
+  --muted: #77788d;
+  --line: #e9e7f0;
+  --purple: #7968d8;
+  --purple-light: #eeeaff;
+  --blue: #e2eff9;
+  --mint: #e3f2e9;
+  --peach: #f9e9df;
+  --yellow: #fff2d5;
+  --green: #27744e;
+  --red: #b64c55;
+  --shadow: 0 15px 45px rgba(49, 42, 91, .07);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 5% 0%, #ebe7ff 0, transparent 27%),
+    radial-gradient(circle at 100% 20%, #e4f0fb 0, transparent 25%),
+    var(--bg);
+  color: var(--ink);
+  font-family: 'Manrope', sans-serif;
+}
+
+button, input { font: inherit; }
+
+.container {
+  width: min(1080px, calc(100% - 36px));
+  margin: auto;
+  padding: 30px 0 65px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 12px;
+}
+
+.logo {
+  color: var(--purple);
+  font: 800 12px 'Montserrat', sans-serif;
+  letter-spacing: .15em;
+}
+
+.top-label {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 42px;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #fff 0%, #f0edff 100%);
+  border: 1px solid #e8e2ff;
+  box-shadow: var(--shadow);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: #ded7ff;
+  opacity: .6;
+  right: -80px;
+  top: -130px;
+}
+
+.eyebrow {
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font: 800 clamp(30px, 5vw, 48px)/1.13 'Montserrat', sans-serif;
+  margin: 15px 0;
+  max-width: 700px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero p {
+  color: #66677c;
+  line-height: 1.7;
+  max-width: 660px;
+  font-size: 14px;
+}
+
+.stats {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 23px;
+}
+
+.stat {
+  background: white;
+  border: 1px solid #e9e5f7;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.section { margin-top: 34px; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin: 0 2px 15px;
+}
+
+h2 {
+  font: 800 21px 'Montserrat', sans-serif;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.theory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card, .task {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 7px 25px rgba(49,42,91,.04);
+}
+
+.card { padding: 22px; }
+
+.card h3 {
+  font: 800 16px 'Montserrat', sans-serif;
+  margin: 0 0 12px;
+}
+
+.card p, .card li {
+  color: #626378;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.formula {
+  background: var(--purple-light);
+  color: #57499f;
+  border-radius: 13px;
+  padding: 13px;
+  text-align: center;
+  font: 800 17px 'Montserrat', sans-serif;
+  margin: 13px 0;
+}
+
+.note {
+  background: #f8f8fb;
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 11px !important;
+}
+
+.tasks { display: grid; gap: 15px; }
+
+.task { padding: 23px 25px; }
+
+.task-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 13px;
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  background: var(--purple-light);
+  color: var(--purple);
+  font: 800 14px 'Montserrat';
+}
+
+.tag {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.task h3 {
+  font: 800 16px 'Montserrat', sans-serif;
+  margin: 0 0 8px;
+}
+
+.prompt {
+  color: #626378;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0 0 15px;
+}
+
+.math {
+  display: inline-block;
+  background: #f8f7fc;
+  border: 1px solid #eeecf5;
+  border-radius: 13px;
+  padding: 13px 17px;
+  margin: 2px 0 15px;
+  font: 800 19px 'Montserrat';
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.option {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 12px;
+  padding: 11px 15px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .18s;
+}
+
+.option:hover {
+  border-color: #b9aef2;
+  background: #faf9ff;
+}
+
+.option.selected {
+  background: var(--purple-light);
+  border-color: var(--purple);
+  color: #57499f;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+input[type="text"], input[type="number"] {
+  width: min(100%, 290px);
+  border: 1px solid #dedbe9;
+  background: white;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px var(--purple-light);
+}
+
+.primary, .secondary {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 17px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--purple);
+  color: white;
+  box-shadow: 0 7px 18px #7968d833;
+}
+
+.secondary {
+  background: white;
+  border: 1px solid var(--line);
+  color: #626378;
+}
+
+.feedback {
+  display: none;
+  margin-top: 13px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.feedback.show { display: block; }
+.feedback.good { background: #e8f6ee; color: var(--green); }
+.feedback.bad { background: #fff0ef; color: var(--red); }
+
+.slider-box {
+  max-width: 520px;
+  padding: 17px;
+  background: #faf9fd;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--purple);
+  cursor: pointer;
+}
+
+.slider-preview {
+  background: var(--purple-light);
+  color: #57499f;
+  text-align: center;
+  border-radius: 12px;
+  padding: 13px;
+  margin-top: 12px;
+  font: 800 18px 'Montserrat';
+}
+
+.result {
+  display: none;
+  background: #24243b;
+  color: white;
+  border-radius: 22px;
+  padding: 25px;
+  margin-top: 20px;
+}
+
+.result.show { display: block; }
+
+.result strong {
+  font: 800 32px 'Montserrat';
+}
+
+.progress {
+  height: 8px;
+  background: #48465e;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #8b7ae8, #c0b5ff);
+  transition: .3s;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+footer {
+  text-align: center;
+  color: #9898a9;
+  font-size: 10px;
+  margin-top: 30px;
+}
+
+@media(max-width: 760px) {
+  .theory-grid { grid-template-columns: 1fr; }
+  .hero { padding: 27px 23px; }
+  .task { padding: 19px; }
+  .section-heading { align-items: start; flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="topbar">
+    <div class="logo">ALGEBRA / WARM-UP</div>
+    <div class="top-label">ПОВТОРЕНИЕ ПЕРЕД НОВОЙ ТЕМОЙ</div>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Сначала вспоминаем, потом решаем</div>
+    <h1>Алгебра без паники.<br>Короткая разминка</h1>
+    <p>
+      Освежим три темы: одночлены, многочлены и уравнения.
+      Сначала вспомни основные правила, затем выполни 7 заданий.
+      Ответы и объяснения появятся после проверки.
+    </p>
+    <div class="stats">
+      <div class="stat">7 заданий</div>
+      <div class="stat">10–15 минут</div>
+      <div class="stat">Можно исправлять ответы</div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>01 / Вспоминаем теорию</h2>
+        <div class="subtitle">Короткая шпаргалка перед практикой</div>
+      </div>
+    </div>
+
+    <div class="theory-grid">
+
+      <article class="card">
+        <h3>Одночлены</h3>
+        <p>
+          Одночлен — это число, переменная или произведение чисел
+          и переменных. Буквы могут иметь степени.
+        </p>
+        <div class="formula">5x² · 3y</div>
+        <p>
+          Коэффициент — числовой множитель.
+          Буквенная часть — произведение переменных.
+        </p>
+        <p><b>При умножении одночленов:</b></p>
+        <ul>
+          <li>числа перемножаем;</li>
+          <li>степени одинаковых букв складываем.</li>
+        </ul>
+        <div class="formula">x² · x³ = x⁵</div>
+      </article>
+
+      <article class="card">
+        <h3>Многочлены</h3>
+        <p>
+          Многочлен — это сумма или разность одночленов.
+          Слагаемые с одинаковой буквенной частью называются подобными.
+        </p>
+        <div class="formula">3x² + 2x − 5</div>
+        <p>
+          Чтобы привести подобные слагаемые, складываем или вычитаем
+          их коэффициенты, а буквенную часть оставляем.
+        </p>
+        <div class="formula">4x + 2x = 6x</div>
+        <p class="note">
+          Важно: 3x и 3x² — не подобные слагаемые.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Уравнения</h3>
+        <p>
+          Уравнение — равенство с неизвестным.
+          Решить его — значит найти значение переменной,
+          при котором равенство верно.
+        </p>
+        <div class="formula">3x + 4 = 19</div>
+        <p>
+          Переносим известное слагаемое в другую часть
+          с противоположным знаком, затем делим на коэффициент.
+        </p>
+        <div class="formula">3x = 15 → x = 5</div>
+        <p class="note">
+          Проверка: подставляем найденное значение в исходное уравнение.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>02 / Проверяем себя</h2>
+        <div class="subtitle">Выбирай ответ, вводи число или двигай ползунок</div>
+      </div>
+      <div class="top-label" id="counter">Проверено: 0 / 7</div>
+    </div>
+
+    <div class="tasks">
+
+      <!-- ЗАДАНИЕ 1 -->
+      <article class="task" data-task="1">
+        <div class="task-header">
+          <div class="number">1</div>
+          <div class="tag">Одночлены · выбор ответа</div>
+        </div>
+        <h3>Найди одночлен</h3>
+        <p class="prompt">Какое выражение является одночленом?</p>
+
+        <div class="options">
+          <button class="option" data-value="a">2x + 3</button>
+          <button class="option" data-value="b">−4a²b</button>
+          <button class="option" data-value="c">m − 7</button>
+        </div>
+        <div class="feedback"></div>
+      </article>
+
+      <!-- ЗАДАНИЕ 2 -->
+      <article class="task" data-task="2">
+        <div class="task-header">
+          <div class="number">2</div>
+          <div class="tag">Одночлены · ввод ответа</div>
+        </div>
+        <h3>Перемножь одночлены</h3>
+        <p class="prompt">
+          Вычисли произведение. Не забудь про степени одинаковых букв.
+        </p>
+        <div class="math">3x² · 2x³ = ?</div>
+
+        <div class="row">
+          <input type="text" id="answer2" placeholder="Например: 6x^5">
+          <button class="secondary" onclick="checkInput(2)">Проверить</button>
+        </div>
+        <div class="feedback"></div>
+      </article>
+
+      <!-- ЗАДАНИЕ 3 -->
+      <article class="task" data-task="3">
+        <div class="task-header">
+          <div class="number">3</div>
+          <div class="tag">Многочлены · выбор ответа</div>
+        </div>
+        <h3>Собери подобные слагаемые</h3>
+        <p class="prompt">Упрости выражение:</p>
+        <div class="math">5a + 3 − 2a + 4</div>
+
+        <div class="options">
+          <button class="option" data-value="a">3a + 7</button>
+          <button class="option" data-value="b">7a + 7</button>
+          <button class="option" data-value="c">3a − 1</button>
+        </div>
+        <div class="feedback"></div>
+      </article>
+
+      <!-- ЗАДАНИЕ 4 -->
+      <article class="task" data-task="4">
+        <div class="task-header">
+          <div class="number">4</div>
+          <div class="tag">Многочлены · ввод ответа</div>
+        </div>
+        <h3>Раскрой скобки</h3>
+        <p class="prompt">
+          Умножь одночлен на каждый член в скобках.
+        </p>
+        <div class="math">2x(3x + 4) = ?</div>
+
+        <div class="row">
+          <input type="text" id="answer4" placeholder="Например: 6x^2+8x">
+          <button class="secondary" onclick="checkInput(4)">Проверить</button>
+        </div>
+        <div class="feedback"></div>
+      </article>
+
+      <!-- ЗАДАНИЕ 5 -->
+      <article class="task" data-task="5">
+        <div class="task-header">
+          <div class="number">5</div>
+          <div class="tag">Уравнения · ввод ответа</div>
+        </div>
+        <h3>Найди неизвестное</h3>
+        <p class="prompt">Реши уравнение и введи только число.</p>
+        <div class="math">4x − 7 = 13</div>
+
+        <div class="row">
+          <input type="number" id="answer5" placeholder="x = ?">
+          <button class="secondary" onclick="checkInput(5)">Проверить</button>
+        </div>
+        <div class="feedback"></div>
+      </article>
+
+      <!-- ЗАДАНИЕ 6 -->
+      <article class="task" data-task="6">
+        <div class="task-header">
+          <div class="number">6</div>
+          <div class="tag">Уравнения · интерактивный ползунок</div>
+        </div>
+        <h3>Поймай правильное значение x</h3>
+        <p class="prompt">
+          Уравнение: 2x + 6 = 18.
+          Передвигай ползунок, пока левая часть не станет равна 18.
+        </p>
+
+        <div class="slider-box">
+          <div class="slider-label">
+            <span>Значение x</span>
+            <strong id="sliderValue">0</strong>
+          </div>
+          <input
+            type="range"
+            min="0"
+            max="10"
+            value="0"
+            id="slider"
+            oninput="updateSlider()"
+          >
+          <div class="slider-preview" id="sliderPreview">
+            2 · 0 + 6 = 6
+          </div>
+        </div>
+        <div class="feedback"></div>
+      </article>
+
+      <!-- ЗАДАНИЕ 7 -->
+      <article class="task" data-task="7">
+        <div class="task-header">
+          <div class="number">7</div>
+          <div class="tag">Смешанное · верно или неверно</div>
+        </div>
+        <h3>Проверь утверждение</h3>
+        <p class="prompt">
+          Ученик говорит: «В выражении 7x + 2x² слагаемые подобные,
+          потому что в обоих есть буква x».
+        </p>
+
+        <div class="options">
+          <button class="option" data-value="true">Верно</button>
+          <button class="option" data-value="false">Неверно</button>
+        </div>
+        <div class="feedback"></div>
+      </article>
+
+    </div>
+
+    <div class="actions">
+      <button class="primary" onclick="finish()">Подвести итог</button>
+      <button class="secondary" onclick="resetAll()">Начать заново</button>
+    </div>
+
+    <div class="result" id="result">
+      <div class="tag" style="color:#c9c0ff">ТВОЙ РЕЗУЛЬТАТ</div>
+      <p style="margin:10px 0 3px">Правильных ответов</p>
+      <strong id="score">0 / 7</strong>
+      <p id="message" style="color:#d8d6e8;font-size:13px"></p>
+      <div class="progress"><span id="bar"></span></div>
+    </div>
+  </section>
+
+  <footer>ALGEBRA • РАЗМИНКА ПЕРЕД НОВОЙ ТЕМОЙ</footer>
+
+</div>
+
+<script>
+const answers = {
+  1: "b",
+  2: "6x^5",
+  3: "a",
+  4: "6x^2+8x",
+  5: "5",
+  6: "6",
+  7: "false"
+};
+
+const explanations = {
+  1: "−4a²b — одночлен: здесь только произведение числа и букв. В остальных выражениях есть сложение или вычитание.",
+  2: "3 · 2 = 6, а x² · x³ = x⁵. Получаем 6x⁵.",
+  3: "5a − 2a = 3a, а 3 + 4 = 7. Получаем 3a + 7.",
+  4: "2x умножаем и на 3x, и на 4: получаем 6x² + 8x.",
+  5: "4x − 7 = 13 → 4x = 20 → x = 5.",
+  6: "При x = 6: 2 · 6 + 6 = 18. Значит, x = 6.",
+  7: "Неверно. x и x² — разные буквенные части, поэтому слагаемые не подобные."
+};
+
+let states = {};
+
+function normalize(value) {
+  return String(value)
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/−/g, "-")
+    .replace(/×/g, "*")
+    .replace(/·/g, "*")
+    .replace(/²/g, "^2")
+    .replace(/³/g, "^3")
+    .replace(/\*\*/g, "^")
+    .replace(/\*/g, "");
+}
+
+function showFeedback(number, correct) {
+  const box = document.querySelector(
+    `[data-task="${number}"] .feedback`
+  );
+
+  box.className = "feedback show " + (correct ? "good" : "bad");
+
+  box.textContent =
+    (correct ? "Верно! " : "Пока не совсем. ") +
+    explanations[number];
+
+  states[number] = correct;
+  updateCounter();
+}
+
+document.querySelectorAll(".task .options").forEach(group => {
+  group.querySelectorAll(".option").forEach(button => {
+    button.addEventListener("click", () => {
+      const task = button.closest(".task");
+      const number = Number(task.dataset.task);
+
+      group.querySelectorAll(".option").forEach(option => {
+        option.classList.remove("selected");
+      });
+
+      button.classList.add("selected");
+
+      showFeedback(
+        number,
+        button.dataset.value === answers[number]
+      );
+    });
+  });
+});
+
+function checkInput(number) {
+  const value = document.getElementById("answer" + number).value;
+  const normalized = normalize(value);
+
+  let correct = false;
+
+  if (number === 2) {
+    correct = normalized === "6x^5";
+  }
+
+  if (number === 4) {
+    correct =
+      normalized === "6x^2+8x" ||
+      normalized === "8x+6x^2";
+  }
+
+  if (number === 5) {
+    correct = normalized === "5";
+  }
+
+  showFeedback(number, correct);
+}
+
+function updateSlider() {
+  const x = Number(document.getElementById("slider").value);
+
+  document.getElementById("sliderValue").textContent = x;
+
+  document.getElementById("sliderPreview").textContent =
+    `2 · ${x} + 6 = ${2 * x + 6}`;
+
+  if (x === 6) {
+    showFeedback(6, true);
+  } else {
+    states[6] = false;
+
+    const box = document.querySelector(
+      '[data-task="6"] .feedback'
+    );
+
+    box.className = "feedback";
+    updateCounter();
+  }
+}
+
+function updateCounter() {
+  const count = Object.keys(states).length;
+
+  document.getElementById("counter").textContent =
+    `Проверено: ${count} / 7`;
+}
+
+function finish() {
+  const score = Object.values(states).filter(Boolean).length;
+
+  document.getElementById("result").classList.add("show");
+  document.getElementById("score").textContent = `${score} / 7`;
+
+  document.getElementById("bar").style.width =
+    (score / 7 * 100) + "%";
+
+  let message;
+
+  if (score === 7) {
+    message = "Отлично! Все темы вспомнили. Можно переходить к новой теме.";
+  } else if (score >= 5) {
+    message = "Хорошая работа. Посмотри объяснения к заданиям, где были ошибки.";
+  } else {
+    message = "Вернись к теории и разбери объяснения после проверки. Ошибки помогают найти темы, которые стоит повторить.";
+  }
+
+  document.getElementById("message").textContent = message;
+
+  document.getElementById("result").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function resetAll() {
+  states = {};
+
+  document.querySelectorAll(".feedback").forEach(box => {
+    box.className = "feedback";
+    box.textContent = "";
+  });
+
+  document.querySelectorAll(".option").forEach(button => {
+    button.classList.remove("selected");
+  });
+
+  document.querySelectorAll('input[type="text"], input[type="number"]').forEach(input => {
+    input.value = "";
+  });
+
+  document.getElementById("slider").value = 0;
+  document.getElementById("sliderValue").textContent = "0";
+  document.getElementById("sliderPreview").textContent = "2 · 0 + 6 = 6";
+
+  document.getElementById("result").classList.remove("show");
+
+  updateCounter();
+}
+</script>
+</body>
+</html>
